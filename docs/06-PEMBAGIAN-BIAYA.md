@@ -20,7 +20,7 @@ Hasilnya selalu berjumlah tepat `total`. Contoh: Rp100.000 dibagi tiga menjadi 3
 
 ## 2. Mata uang asing
 
-`amountBase = bulatkan(nominal x kurs)`. Kurs berarti "1 unit mata uang asing = sekian mata uang dasar", maksimum 6 angka desimal, dihitung dengan `BigInt`. Pembayar dan bagian kemudian dialokasikan dari `amountBase` memakai nominal aslinya sebagai bobot, sehingga pembulatan kurs tidak menimbulkan selisih.
+`amountBase = bulatkan(nominal x kurs)`. Kurs berarti "1 unit mata uang asing = sekian mata uang dasar", maksimum 10 angka desimal, dihitung dengan `BigInt`. Pembayar dan bagian kemudian dialokasikan dari `amountBase` memakai nominal aslinya sebagai bobot, sehingga pembulatan kurs tidak menimbulkan selisih.
 
 ## 3. Saldo
 
@@ -34,8 +34,10 @@ Positif berarti akan menerima, negatif berarti harus membayar. Jumlah saldo semu
 
 Bila `n` orang bersaldo tidak nol dapat dipecah menjadi `k` kelompok yang masing-masing berjumlah nol, transfer yang dibutuhkan adalah `n - k`. Jadi tujuannya mencari `k` terbesar.
 
+Pasangan yang saling meniadakan dicocokkan lebih dulu; langkah ini tidak pernah menambah transfer. Untuk sisanya:
+
 - **Sampai 14 orang:** dicari pasti dengan pemrograman dinamis atas himpunan bagian.
-- **Lebih dari 14 orang:** pasangan yang saling meniadakan dicocokkan dulu, sisanya diselesaikan rakus (pengutang terbesar ke penerima terbesar). Hasilnya paling banyak `n - 1` transfer.
+- **Lebih dari 14 orang:** diselesaikan rakus (pengutang terbesar ke penerima terbesar). Hasilnya paling banyak `n - 1` transfer.
 
 Contoh saat cara rakus kalah. Saldo (ribu rupiah): A +4, B +3, C +2, D -5, E -4.
 
