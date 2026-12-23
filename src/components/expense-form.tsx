@@ -130,7 +130,7 @@ export function ExpenseForm({ tripId, baseCurrency, people, draft, currencies }:
     });
 
   return (
-    <form onSubmit={submit} className="grid gap-6">
+    <form onSubmit={submit} className="grid grid-cols-1 gap-6">
       <FormError message={error} />
       <div className="grid gap-4 rounded-2xl bg-surface p-5 sm:grid-cols-2 sm:p-6">
         <TextField className="sm:col-span-2" label="Untuk apa?" name="title" maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Makan malam di Senggigi" />

@@ -56,7 +56,7 @@ export default async function ItineraryPage({ params }: PageProps<"/trip/[id]/it
   const days = groupByDay(trip.startDate, trip.endDate, itineraryEntries(view));
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_20rem]">
       <section className="min-w-0 lg:order-1">
         <PageHead title="Itinerary">
           <Sheet trigger={<><Plus aria-hidden size={20} /> Tambah kegiatan</>} triggerClass="btn btn-signal" title="Tambah kegiatan">

@@ -23,7 +23,7 @@ export default async function ParticipantsPage({ params }: PageProps<"/trip/[id]
   const view = await loadTrip(id);
   const invite = `${await origin()}/undangan/${view.trip.inviteToken}`;
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
       <section className="min-w-0">
         <PageHead title="Peserta">
           <Sheet trigger={<><Plus aria-hidden size={20} /> Tambah tanpa akun</>} title="Tambah peserta tanpa akun">

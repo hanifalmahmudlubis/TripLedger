@@ -31,7 +31,7 @@ export default async function ExpensesPage({ params }: PageProps<"/trip/[id]/pen
       {days.length === 0 ? (
         <Empty title="Belum ada pengeluaran">Catat yang pertama supaya saldo mulai dihitung. Cukup isi untuk apa dan berapa.</Empty>
       ) : (
-        <div className="grid gap-6">
+        <div className="grid grid-cols-1 gap-6">
           <p>
             Total <strong className="text-lg">{money(view.totalSpent)}</strong> dari {view.expenses.length} pengeluaran.
           </p>

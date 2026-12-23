@@ -36,7 +36,7 @@ export default async function BalancesPage({ params, searchParams }: PageProps<"
   const realNames = new Map(view.participants.map((p) => [p.id, p.name]));
 
   return (
-    <div className="grid gap-10">
+    <div className="grid grid-cols-1 gap-10">
       <section>
         <PageHead title="Siapa membayar siapa">
           <CopyButton label="Salin untuk grup chat" text={settlementText(view.trip.name, currency, view.transfers, realNames)} />

@@ -26,8 +26,8 @@ export default async function SummaryPage({ params }: PageProps<"/trip/[id]">) {
   const remaining = limits.reduce((sum, b) => sum + b.remaining!, 0);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
-      <div className="grid content-start gap-8">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid min-w-0 grid-cols-1 content-start gap-8">
         <section aria-labelledby="posisi">
           <h2 id="posisi" className="text-2xl">
             {alone ? "Pengeluaranmu" : net === 0 ? "Kamu tidak punya utang atau piutang" : net > 0 ? "Kamu akan menerima" : "Kamu harus membayar"}
@@ -63,7 +63,7 @@ export default async function SummaryPage({ params }: PageProps<"/trip/[id]">) {
         )}
       </div>
 
-      <div className="grid content-start gap-8">
+      <div className="grid min-w-0 grid-cols-1 content-start gap-8">
         <section>
           <PageHead title="Agenda terdekat" />
           {next ? (

@@ -71,7 +71,8 @@ export default async function ReservationsPage({ params }: PageProps<"/trip/[id]
                     {(r.origin || r.destination) && <p className="mt-1 font-semibold">{[r.origin, r.destination].filter(Boolean).join(" ke ")}</p>}
                     <p className="mt-1">
                       {when(r.startDay, r.startTime)}
-                      {r.endDay && ` sampai ${when(r.endDay, r.endTime)}`}
+                      {r.endDay && r.endDay !== r.startDay && ` sampai ${when(r.endDay, r.endTime)}`}
+                      {r.endDay === r.startDay && r.endTime && ` sampai ${r.endTime}`}
                     </p>
                     {r.notes && <p className="mt-1 whitespace-pre-line text-muted">{r.notes}</p>}
                   </div>

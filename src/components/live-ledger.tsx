@@ -25,7 +25,7 @@ export function LiveLedger() {
   const transfers = minimizeTransfers(computeBalances(PEOPLE, ledger, []));
 
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 grid-cols-1 gap-4">
       <div className="sign px-6 py-4 sm:px-8">
         <h2 className="sr-only">Hasil hitungan</h2>
         <ul aria-live="polite" className="min-h-48">

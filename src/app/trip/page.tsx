@@ -34,13 +34,15 @@ export default async function TripsPage() {
             {trips.map((trip) => (
               <li key={trip.id}>
                 <Link href={`/trip/${trip.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-sign-soft">
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-lg font-bold">{trip.name}</span>
-                    <span className="block text-muted">
-                      {formatRange(trip.startDate, trip.endDate)}, {trip.people === 1 ? "sendiri" : `${trip.people} orang`}
+                  <span className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-4">
+                    <span className="block min-w-0">
+                      <span className="block truncate text-lg font-bold">{trip.name}</span>
+                      <span className="block text-muted">
+                        {formatRange(trip.startDate, trip.endDate)}, {trip.people === 1 ? "sendiri" : `${trip.people} orang`}
+                      </span>
                     </span>
+                    <span className="block shrink-0 font-semibold">{tripPhase(trip.startDate, trip.endDate, now)}</span>
                   </span>
-                  <span className="shrink-0 text-sm font-semibold">{tripPhase(trip.startDate, trip.endDate, now)}</span>
                   <ChevronRight aria-hidden size={20} className="shrink-0 text-muted" />
                 </Link>
               </li>

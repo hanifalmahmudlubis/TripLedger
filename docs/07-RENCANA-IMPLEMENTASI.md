@@ -44,10 +44,10 @@ minimizeTransfers(nets: { id: string; net: number }[]): Transfer[]
 summarizeBudget(limits, expenses, reservations): BudgetRow[]
 ```
 
-- [ ] Uji `allocate(100000, [1,1,1])` = `[33334, 33333, 33333]`; 500 masukan acak berjumlah tepat.
-- [ ] Uji `minimizeTransfers` untuk saldo 4, 3, 2, -5, -4 menghasilkan 3 transfer; 300 kasus acak sama dengan pencarian menyeluruh; 30 orang selesai di bawah 1 detik.
-- [ ] Uji utang asli dan ringkas memberi saldo akhir sama.
-- [ ] Tulis kode sampai `npm test` lulus, lalu commit.
+- [x] Uji `allocate(100000, [1,1,1])` = `[33334, 33333, 33333]`; 500 masukan acak berjumlah tepat.
+- [x] Uji `minimizeTransfers` untuk saldo 4, 3, 2, -5, -4 menghasilkan 3 transfer; 300 kasus acak sama dengan pencarian menyeluruh; 30 orang selesai di bawah 1 detik.
+- [x] Uji utang asli dan ringkas memberi saldo akhir sama.
+- [x] Tulis kode sampai `npm test` lulus, lalu commit.
 
 ## Tugas 2: Skema dan akun
 
@@ -55,8 +55,8 @@ summarizeBudget(limits, expenses, reservations): BudgetRow[]
 
 **Menghasilkan:** `getDb(): Promise<Db>`, `createTestDb(): Promise<Db>`, `requireUser(): Promise<User>`.
 
-- [ ] Uji migrasi berjalan di PGlite dan `CHECK` menolak nominal nol.
-- [ ] Tulis skema sesuai `docs/04-DATABASE.md`, buat migrasi, commit.
+- [x] Uji migrasi berjalan di PGlite dan `CHECK` menolak nominal nol.
+- [x] Tulis skema sesuai `docs/04-DATABASE.md`, buat migrasi, commit.
 
 ## Tugas 3: Layanan
 
@@ -64,23 +64,23 @@ summarizeBudget(limits, expenses, reservations): BudgetRow[]
 
 **Menghasilkan:** fungsi `(db, userId, tripId, input)` yang melempar `AppError(message)`; `getTripOverview(db, userId, tripId)` untuk semua layar trip.
 
-- [ ] Uji setiap baris tabel izin di `docs/05-ALUR-DAN-IZIN.md`.
-- [ ] Uji kasus 2, 3, dan 5 di atas.
-- [ ] Uji alur utuh: 3 orang, 4 pengeluaran, pelunasan, saldo nol.
-- [ ] Tulis layanan sampai lulus, commit.
+- [x] Uji setiap baris tabel izin di `docs/05-ALUR-DAN-IZIN.md`.
+- [x] Uji kasus 2, 3, dan 5 di atas.
+- [x] Uji alur utuh: 3 orang, 4 pengeluaran, pelunasan, saldo nol.
+- [x] Tulis layanan sampai lulus, commit.
 
 ## Tugas 4: Layar
 
 **Berkas:** `src/app/**`, `src/components/**`
 
-- [ ] Halaman depan, masuk, daftar, undangan, daftar trip, trip baru.
-- [ ] Kerangka trip: rambu rute, navigasi atas dan bawah.
-- [ ] Ringkasan, Itinerary, Reservasi, Pengeluaran, Anggaran, Saldo, Peserta, pengaturan trip.
-- [ ] Uji `groupByDay` tetap menampilkan kegiatan di luar rentang (kasus 4).
-- [ ] `npm run typecheck && npm test && npm run build` lulus, commit.
+- [x] Halaman depan, masuk, daftar, undangan, daftar trip, trip baru.
+- [x] Kerangka trip: rambu rute, navigasi atas dan bawah.
+- [x] Ringkasan, Itinerary, Reservasi, Pengeluaran, Anggaran, Saldo, Peserta, pengaturan trip.
+- [x] Uji `groupByDay` tetap menampilkan kegiatan di luar rentang (kasus 4).
+- [x] `npm run typecheck && npm test && npm run build` lulus, commit.
 
 ## Tugas 5: Pemeriksaan dan rilis
 
-- [ ] Jalankan alur utama di browser dengan dua akun pada lebar 375 dan 1280 px.
-- [ ] Lengkapi `README.md`, `docs/08` sampai `11`, dan `CLAUDE.md` sesuai keadaan nyata.
-- [ ] Buat repo publik `TripLedger`, push, jalankan graphify (`graphify-out/` tidak ikut di-commit).
+- [x] Jalankan alur utama di browser dengan dua akun pada lebar 375 dan 1280 px.
+- [x] Lengkapi `README.md`, `docs/08` sampai `11`, dan `CLAUDE.md` sesuai keadaan nyata.
+- [x] Buat repo publik `TripLedger`, push, jalankan graphify (`graphify-out/` tidak ikut di-commit).
