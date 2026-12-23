@@ -1,17 +1,20 @@
-import { createTestDb, type Db } from "@/db";
+import { openLocalDb, type Db } from "@/db";
 import { user } from "@/db/schema";
 import { addGuest, getInvite, joinTrip } from "@/server/participants";
 import { createTrip } from "@/server/trips";
 
 export async function addUser(db: Db, name: string) {
   const id = name.toLowerCase();
-  await db.insert(user).values({ id, name, email: `${id}@contoh.test` });
+  await db.insert(user).values({ id, name, email: `${id}@contoh.test` }).onConflictDoNothing();
   return { id, name };
 }
 
-/** Trip milik Sari; Bimo bergabung lewat undangan; Oma adalah peserta tanpa akun. Joko bukan peserta. */
+let shared: Promise<Db> | undefined;
+
+/** Satu database per berkas uji; tiap panggilan membuat trip baru sehingga uji tetap terpisah.
+ * Trip milik Sari; Bimo bergabung lewat undangan; Oma peserta tanpa akun; Joko bukan peserta. */
 export async function setup() {
-  const db = await createTestDb();
+  const db = await (shared ??= openLocalDb());
   const sari = await addUser(db, "Sari");
   const bimo = await addUser(db, "Bimo");
   const joko = await addUser(db, "Joko");

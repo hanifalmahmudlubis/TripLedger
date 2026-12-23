@@ -127,7 +127,7 @@ describe("trip", () => {
     await recordSettlement(c.db, "bimo", c.tripId, { fromId: bimo, toId: sari, amount: 500, paidOn: "2027-01-12" });
     await expect(deleteTrip(c.db, "sari", c.tripId, "lombo")).rejects.toThrow(/Nama trip/);
     await deleteTrip(c.db, "sari", c.tripId, "Lombok");
-    const left = await c.db.execute(sql`select (select count(*) from expenses) + (select count(*) from participants) + (select count(*) from settlements) as n`);
+    const left = await c.db.execute(sql`select (select count(*) from expenses where trip_id = ${c.tripId}) + (select count(*) from participants where trip_id = ${c.tripId}) + (select count(*) from settlements where trip_id = ${c.tripId}) as n`);
     expect(Number((left.rows as { n: unknown }[])[0]!.n)).toBe(0);
   });
 });
