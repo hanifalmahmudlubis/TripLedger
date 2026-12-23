@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { convert, formatMoney, parseMoney } from "@/domain/money";
+import { convert, formatMoney, parseMoney, parsePercent, parseRate } from "@/domain/money";
 
 describe("parseMoney", () => {
   test.each([
@@ -40,4 +40,23 @@ describe("convert", () => {
   test.each(["0", "", "abc", "-1", "1.12345678901"])("menolak kurs %j", (rate) => {
     expect(() => convert(100, "USD", "IDR", rate)).toThrow(/Kurs/);
   });
+});
+
+describe("parseRate", () => {
+  test.each([
+    ["16250", "16250"],
+    ["16.250", "16250"],
+    ["16.250,75", "16250.75"],
+    ["16,250.75", "16250.75"],
+    ["104,35", "104.35"],
+    ["104.35", "104.35"],
+    ["0.615", "0.615"],
+    ["0,0000615", "0.0000615"],
+  ])("%s menjadi %s", (text, rate) => expect(parseRate(text)).toBe(rate));
+  test.each(["", "abc", "1.2.3", "-5"])("menolak %j", (text) => expect(parseRate(text)).toBeNull());
+});
+
+test("parsePercent menyimpan dua angka desimal sebagai bilangan bulat", () => {
+  expect(["50", "33,33", "33.3", " 100% "].map(parsePercent)).toEqual([5000, 3333, 3330, 10000]);
+  expect(["", "abc", "1,234"].map(parsePercent)).toEqual([null, null, null]);
 });

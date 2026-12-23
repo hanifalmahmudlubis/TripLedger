@@ -71,3 +71,19 @@ export function convert(amount: number, from: string, to: string, rate: string):
   const denominator = 10n ** BigInt(decimals.length + currencyDigits(from));
   return Number((numerator * 2n + denominator) / (denominator * 2n));
 }
+
+/** Membaca kurs yang diketik, mis. "16.250" atau "104,35", menjadi teks berdesimal titik. */
+export function parseRate(text: string): string | null {
+  const clean = text.replace(/\s/g, "");
+  // "16.250" adalah enam belas ribu; "0.615" jelas pecahan.
+  if (/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(clean)) return clean.replace(/\./g, "").replace(",", ".");
+  if (/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(clean)) return clean.replace(/,/g, "");
+  if (/^\d+([.,]\d+)?$/.test(clean)) return clean.replace(",", ".");
+  return null;
+}
+
+/** "33,33" menjadi 3333, supaya jumlah 100% bisa diperiksa tanpa pecahan. */
+export function parsePercent(text: string): number | null {
+  const match = /^(\d{1,3})(?:[.,](\d{1,2}))?%?$/.exec(text.replace(/\s/g, ""));
+  return match ? Number(match[1]) * 100 + Number((match[2] ?? "").padEnd(2, "0")) : null;
+}

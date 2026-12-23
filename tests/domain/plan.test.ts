@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { summarizeBudget } from "@/domain/budget";
-import { eachDay, formatDay, formatRange, groupByDay } from "@/domain/dates";
+import { eachDay, formatDay, formatRange, groupByDay, tripPhase } from "@/domain/dates";
 import { settlementText } from "@/domain/summary";
 
 describe("anggaran", () => {
@@ -51,4 +51,14 @@ test("ringkasan siap tempel ke grup chat", () => {
     "Pelunasan Lombok\n\n1. Bimo bayar ke Sari: Rp325.000\n\nDihitung otomatis oleh TripLedger.",
   );
   expect(settlementText("Lombok", "IDR", [], names)).toBe("Pelunasan Lombok\n\nSemua sudah lunas.\n\nDihitung otomatis oleh TripLedger.");
+});
+
+describe("tripPhase", () => {
+  test.each([
+    ["2027-01-10", "Mulai 2 hari lagi"],
+    ["2027-01-11", "Mulai besok"],
+    ["2027-01-12", "Hari ke-1 dari 5"],
+    ["2027-01-16", "Hari ke-5 dari 5"],
+    ["2027-01-17", "Selesai"],
+  ])("%s: %s", (today, label) => expect(tripPhase("2027-01-12", "2027-01-16", today)).toBe(label));
 });

@@ -60,3 +60,10 @@ export function groupByDay<T extends { day: string; time: string | null }>(start
     items: items.filter((i) => i.day === day).sort((a, b) => (a.time ?? "99").localeCompare(b.time ?? "99")),
   }));
 }
+
+export function tripPhase(start: string, end: string, today: string): string {
+  if (today > end) return "Selesai";
+  if (today >= start) return `Hari ke-${dayCount(start, today)} dari ${dayCount(start, end)}`;
+  const left = dayCount(today, start) - 1;
+  return left === 1 ? "Mulai besok" : `Mulai ${left} hari lagi`;
+}

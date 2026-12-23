@@ -20,7 +20,7 @@ export async function createTrip(db: Db, owner: { id: string; name: string }, in
   const data = parse(tripInput, input);
   return db.transaction(async (tx) => {
     const [trip] = await tx.insert(trips).values({ ...data, ownerId: owner.id, inviteToken: newInviteToken() }).returning({ id: trips.id });
-    await tx.insert(participants).values({ tripId: trip!.id, userId: owner.id, name: owner.name });
+    await tx.insert(participants).values({ tripId: trip!.id, userId: owner.id, name: owner.name.trim().slice(0, 40) || "Peserta" });
     return trip!.id;
   });
 }

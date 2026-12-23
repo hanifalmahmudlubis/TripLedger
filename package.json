@@ -2,6 +2,7 @@
   "name": "tripledger",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Rencana perjalanan dan buku utang rombongan: siapa membayar apa, siapa berutang kepada siapa.",
   "engines": {
     "node": ">=22"
